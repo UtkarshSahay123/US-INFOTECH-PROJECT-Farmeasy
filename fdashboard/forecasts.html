@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forecasts - AgriAI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🌾</div>
+                <span class="logo-text">AgriAI</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item" data-page="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+                <a href="my-crops.html" class="nav-item" data-page="crops">
+                    <span class="nav-icon">🌱</span>
+                    <span class="nav-label">My Crops</span>
+                </a>
+                <a href="market-trends.html" class="nav-item" data-page="trends">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-label">Market Trends</span>
+                </a>
+                <a href="forecasts.html" class="nav-item active" data-page="forecasts">
+                    <span class="nav-icon">🔮</span>
+                    <span class="nav-label">Forecasts</span>
+                </a>
+                <a href="settings.html" class="nav-item" data-page="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-label">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 id="page-title">Price Forecasts</h1>
+                    <p id="page-subtitle">Predicted prices based on 10-year historical data</p>
+                </div>
+                <div class="header-right">
+                    <div class="notification-bell">
+                        <span class="bell-icon">🔔</span>
+                        <span class="notification-badge">2</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://via.placeholder.com/40" alt="User" class="profile-pic">
+                        <div class="user-info">
+                            <p class="user-name">John Farmer</p>
+                            <p class="user-farm">Sunrise Farms</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Forecast Selection -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2>Configure AI Forecast</h2>
+                        <div class="section-actions">
+                            <button type="button" class="btn btn-secondary" id="prefill-demo">Quick Fill Demo</button>
+                            <button type="submit" form="forecast-form" class="btn btn-primary">Run Forecast</button>
+                        </div>
+                    </div>
+                    <div id="forecast-status" class="status-banner hidden"></div>
+                    <form id="forecast-form" class="forecast-form">
+                        <div>
+                            <label class="form-label" for="crop-select">Select Crop</label>
+                            <select id="crop-select" class="crop-select" required>
+                                <option value="">Select crop</option>
+                            </select>
+                        </div>
+                        <div class="forecast-form-grid">
+                            <div class="form-field">
+                                <label for="state-select">State</label>
+                                <select id="state-select" required></select>
+                            </div>
+                            <div class="form-field">
+                                <label for="district-select">District</label>
+                                <select id="district-select"></select>
+                            </div>
+                            <div class="form-field">
+                                <label for="season-select">Season</label>
+                                <select id="season-select" required></select>
+                            </div>
+                            <div class="form-field">
+                                <label for="area-input">Area (Acres)</label>
+                                <input type="number" id="area-input" min="0.1" step="0.1" placeholder="e.g. 5" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="cost-input">Estimated Cost (₹)</label>
+                                <input type="number" id="cost-input" min="0" step="100" placeholder="e.g. 50000" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="rainfall-input">Expected Rainfall (mm)</label>
+                                <input type="number" id="rainfall-input" min="0" step="1" placeholder="e.g. 120" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="pincode-input">Pincode (optional)</label>
+                                <input type="text" id="pincode-input" placeholder="e.g. 522503">
+                            </div>
+                        </div>
+                        <div class="form-footer">
+                            <p class="form-hint">Provide your farm context and hit “Run Forecast” to pull live insights from FarmEasy ML services.</p>
+                            <button type="submit" class="btn btn-primary">Run Forecast</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Soil Analysis -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2>Soil Analysis</h2>
+                        <button type="button" class="btn btn-secondary" id="soil-analyze-btn" disabled>Analyze Sample</button>
+                    </div>
+                    <div class="soil-grid">
+                        <div class="soil-upload-card">
+                            <label class="form-label" for="soil-input">Upload Soil Sample</label>
+                            <input type="file" id="soil-input" accept="image/*">
+                            <p class="form-hint">Upload a clear soil photo (JPG or PNG) to auto-detect the soil type.</p>
+                        </div>
+                        <div class="soil-preview-card">
+                            <div class="soil-preview-frame">
+                                <img id="soil-preview" alt="Soil preview" class="hidden" />
+                                <p id="soil-preview-placeholder">No sample uploaded.</p>
+                            </div>
+                            <div class="soil-result-row">
+                                <div>
+                                    <p class="soil-result-label">Detection Result</p>
+                                    <p id="soil-result-text">Soil analysis pending.</p>
+                                </div>
+                                <span id="soil-chip" class="soil-chip">--</span>
+                            </div>
+                            <p id="soil-advice-text" class="soil-advice">Upload a soil sample to check compatibility.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Price Forecast Chart -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2 id="forecast-title">Price Forecast - Wheat</h2>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <p class="metric-label">Predicted Yield</p>
+                            <p class="metric-value" id="metric-yield">--</p>
+                        </div>
+                        <div class="metric-card">
+                            <p class="metric-label">Market Price (₹/Q)</p>
+                            <p class="metric-value" id="metric-price">--</p>
+                        </div>
+                        <div class="metric-card">
+                            <p class="metric-label">Net Profit</p>
+                            <p class="metric-value" id="metric-profit">--</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="price-forecast-chart"></canvas>
+                    </div>
+                    <p class="metric-footnote" id="price-source">Run a forecast to see pricing insights.</p>
+                    <div class="insight-grid">
+                        <div class="verdict-card">
+                            <h3>AI Verdict</h3>
+                            <p id="verdict-text">Awaiting forecast.</p>
+                        </div>
+                        <div class="verdict-card">
+                            <h3>Agronomic Advisory</h3>
+                            <p id="advice-text">Provide your farm details to unlock tailored advice.</p>
+                            <p id="alternatives-text" class="alt-text"></p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Weather Forecast -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2 id="weather-title">Weather Forecast - Wheat</h2>
+                    </div>
+                    <div class="weather-grid" id="weather-grid">
+                        <!-- Weather data will be populated here -->
+                    </div>
+                </section>
+
+                <!-- Historical Data -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2>Historical Data (10 Years)</h2>
+                    </div>
+                    <div class="table-container">
+                        <table class="historical-table">
+                            <thead>
+                                <tr>
+                                    <th>Year</th>
+                                    <th>Average Price</th>
+                                    <th>Min Price</th>
+                                    <th>Max Price</th>
+                                    <th>Trend</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historical-table-body">
+                                <!-- Historical data will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="utils.js"></script>
+    <script src="forecasts.js"></script>
+</body>
+</html>

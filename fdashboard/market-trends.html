@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Trends - AgriAI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🌾</div>
+                <span class="logo-text">AgriAI</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item" data-page="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+                <a href="my-crops.html" class="nav-item" data-page="crops">
+                    <span class="nav-icon">🌱</span>
+                    <span class="nav-label">My Crops</span>
+                </a>
+                <a href="market-trends.html" class="nav-item active" data-page="trends">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-label">Market Trends</span>
+                </a>
+                <a href="forecasts.html" class="nav-item" data-page="forecasts">
+                    <span class="nav-icon">🔮</span>
+                    <span class="nav-label">Forecasts</span>
+                </a>
+                <a href="settings.html" class="nav-item" data-page="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-label">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 id="page-title">Market Trends</h1>
+                    <p id="page-subtitle">Real-time market prices and opportunities</p>
+                </div>
+                <div class="header-right">
+                    <div class="notification-bell">
+                        <span class="bell-icon">🔔</span>
+                        <span class="notification-badge">2</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://via.placeholder.com/40" alt="User" class="profile-pic">
+                        <div class="user-info">
+                            <p class="user-name">John Farmer</p>
+                            <p class="user-farm">Sunrise Farms</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Market Overview -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2>Market Overview</h2>
+                    </div>
+                    <div class="market-stats" id="market-stats">
+                        <!-- Market stats will be populated here -->
+                    </div>
+                </section>
+
+                <!-- Crop Price Trends -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2>Crop Price Trends</h2>
+                        <select id="trend-crop-filter" onchange="updateTrendChart()">
+                            <option value="">Select a crop</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trend-chart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Market Buyers -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2>Active Buyers</h2>
+                    </div>
+                    <div class="buyers-grid" id="buyers-grid">
+                        <!-- Buyers will be populated here -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="utils.js"></script>
+    <script src="market-trends.js"></script>
+</body>
+</html>

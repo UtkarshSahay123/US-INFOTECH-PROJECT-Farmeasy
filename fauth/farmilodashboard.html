@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmFolio - Dashboard</title>
+    <!-- <link rel="stylesheet" href="styles.css"> -->
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">🌾</div>
+                    <h1 class="brand-name">FarmFolio</h1>
+                </div>
+                <div class="header-actions">
+                    <span id="farmerName" class="farmer-name"></span>
+                    <button id="logoutBtn" class="btn btn-logout">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <div class="welcome-section">
+                <h2 id="welcomeMessage" class="welcome-title"></h2>
+                <p class="welcome-subtitle">Manage your farm and access AI-powered insights</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Farmer Info Card -->
+                <section class="dashboard-card">
+                    <h3 class="card-title">Personal Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Full Name</span>
+                            <span id="infoFullName" class="info-value"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Email</span>
+                            <span id="infoEmail" class="info-value"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Phone</span>
+                            <span id="infoPhone" class="info-value"></span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Farm Info Card -->
+                <section class="dashboard-card">
+                    <h3 class="card-title">Farm Details</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Location</span>
+                            <span id="infoLocation" class="info-value"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Primary Crops</span>
+                            <span id="infoCrops" class="info-value"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Farm Size</span>
+                            <span id="infoSize" class="info-value"></span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

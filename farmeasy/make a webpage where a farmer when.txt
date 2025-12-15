@@ -1,0 +1,11 @@
+make a webpage where a farmer when enter the crop name , acres of land going to be used for plantation, and set the denomination of currency, and also image based processing should be there to detect the type of soil he is using for farming, so on these basis farmer should be able to get the price prediction and according to that his profit or loss should be calculated and all these calculations should be based on the previous 10 years data of weather, price of that particular crop and to perform these operation import all the APIs needed and tell me the source to download it and also tell me how to implement it
+
+
+weather API key- e5687a4bb5cc13a4e7ac6f59ccc44383
+commodities API key- 579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b
+
+
+streamlit run app.py
+
+
+see there is one major issue that some crops require certain weather and temperature to plant like when I am thinking of planting cotton in Andhra Pradesh  it is showing that it is okay to plant it over there so is this correct according to all the parameters if okay then leave it or else rectify this issue

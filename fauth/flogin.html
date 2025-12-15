@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmFolio - Login</title>
+    <link rel="stylesheet" href="basestyle.css">
+</head>
+<body>
+    <a href="/" class="home-link" aria-label="Go to homepage">Home</a>
+    <div class="container">
+        <div class="auth-wrapper">
+            <!-- Header -->
+            <header class="auth-header">
+                <div class="logo-section">
+                    <div class="logo">🌾</div>
+                    <h1 class="brand-name">FarmFolio</h1>
+                </div>
+            </header>
+
+            <!-- Login Form -->
+            <main class="auth-main" id="loginPage">
+                <div class="form-container">
+                    <h2 class="form-title">Login to your farm</h2>
+                    
+                    <form id="loginForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="loginEmail" class="form-label">Email</label>
+                            <input 
+                                type="email" 
+                                id="loginEmail" 
+                                class="form-input" 
+                                placeholder="Enter your email"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <div class="password-wrapper">
+                                <input 
+                                    type="password" 
+                                    id="loginPassword" 
+                                    class="form-input" 
+                                    placeholder="Enter your password"
+                                    required
+                                >
+                                <button type="button" class="toggle-password" id="toggleLoginPassword">
+                                    👁️
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <input 
+                                type="checkbox" 
+                                id="rememberMe" 
+                                class="form-checkbox"
+                            >
+                            <label for="rememberMe" class="checkbox-label">Remember me</label>
+                        </div>
+
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+
+                    <div class="form-footer">
+                        <p>Don't have an account? 
+                            <button type="button" class="link-button" id="goToSignup">Sign up here</button>
+                        </p>
+                    </div>
+
+                    <div id="loginError" class="error-message"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="farmerauthnticationsys.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Retailer Account - AgriLink AI</title>
+    <link rel="stylesheet" href="buys.css">
+</head>
+<body>
+    <div class="auth-container signup-layout">
+        <!-- Left Content -->
+        <div class="auth-content signup-content">
+            <div class="form-wrapper">
+                <div class="logo-top">
+                    <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="#0066CC"/>
+                        <path d="M8 16L14 22L24 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>AgriLink AI</span>
+                </div>
+                <a href="../Buyerlogin/buy.html" class="login-link">Log In</a>
+
+                <h2 class="form-title">Create Your Retailer Account</h2>
+                <p class="form-subtitle">Gain instant access to AI-powered insights for smarter agricultural sourcing.</p>
+
+                <form id="signupForm" class="auth-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="businessName">Business Name</label>
+                            <input 
+                                type="text" 
+                                id="businessName" 
+                                name="businessName" 
+                                placeholder="e.g., Main Street Produce"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPerson">Contact Person</label>
+                            <input 
+                                type="text" 
+                                id="contactPerson" 
+                                name="contactPerson" 
+                                placeholder="e.g., John Doe"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                placeholder="you@example.com"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                name="phone" 
+                                placeholder="(123) 456-7890"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Business Address</label>
+                        <input 
+                            type="text" 
+                            id="address" 
+                            name="address" 
+                            placeholder="123 Market St, Foodville, USA"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="username" 
+                            placeholder="e.g., mainstreetproduce"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <div class="password-input-wrapper">
+                            <input 
+                                type="password" 
+                                id="signupPassword" 
+                                name="password" 
+                                placeholder="••••••••"
+                                required
+                            >
+                            <button type="button" class="toggle-password" onclick="togglePassword('signupPassword')">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">
+                            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                </form>
+
+                <p class="login-link-bottom">
+                    Already have an account? <a href="../Buyerlogin/buy.html">Log In</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="auth-sidebar signup-sidebar">
+            <div class="sidebar-content">
+                <div class="illustration">
+                    <div class="circle circle-1"></div>
+                    <div class="circle circle-2"></div>
+                    <div class="circle circle-3"></div>
+                    <div class="icon-center">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0066CC" stroke-width="2">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 17"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                    </div>
+                </div>
+
+                <h3 class="sidebar-title">Smarter Sourcing, Better Prices.</h3>
+                <p class="sidebar-description">Join AgriLink AI and leverage the power of data to transform your retail business.</p>
+
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2">
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 17"></polyline>
+                                <polyline points="17 6 23 6 23 12"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>AI Price Forecasting</h4>
+                            <p>Predict market price fluctuations to buy at the right time and maximize your profit margins.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2">
+                                <circle cx="12" cy="12" r="1"></circle>
+                                <circle cx="19" cy="12" r="1"></circle>
+                                <circle cx="5" cy="12" r="1"></circle>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Direct Market Linkage</h4>
+                            <p>Connect directly with a verified network of farmers and suppliers, cutting out the middleman.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                <path d="M9 11h6M9 15h6"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Optimize Your Inventory</h4>
+                            <p>Use on-demand insights to reduce waste and ensure you always have the right stock on hand.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="buys.js"></script>
+</body>
+</html>

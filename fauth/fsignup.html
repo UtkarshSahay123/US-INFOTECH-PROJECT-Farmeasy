@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmFolio - Sign Up</title>
+    <link rel="stylesheet" href="basestyle.css">
+</head>
+<body>
+    <div class="container">
+        <div class="auth-wrapper">
+            <!-- Header -->
+            <header class="auth-header">
+                <div class="logo-section">
+                    <div class="logo">🌾</div>
+                    <h1 class="brand-name">FarmFolio</h1>
+                </div>
+            </header>
+
+            <!-- Signup Form -->
+            <main class="auth-main" id="signupPage">
+                <div class="form-container">
+                    <h2 class="form-title">Join FarmFolio Today</h2>
+                    <p class="form-subtitle">Create an account to unlock powerful AI tools for your farm.</p>
+                    
+                    <form id="signupForm" class="auth-form">
+                        <!-- Personal Information Section -->
+                        <fieldset class="form-section">
+                            <legend class="section-title">Personal Information</legend>
+                            
+                            <div class="form-group">
+                                <label for="fullName" class="form-label">Full Name</label>
+                                <input 
+                                    type="text" 
+                                    id="fullName" 
+                                    class="form-input" 
+                                    placeholder="John Doe"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    class="form-input" 
+                                    placeholder="you@example.com"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input 
+                                    type="tel" 
+                                    id="phone" 
+                                    class="form-input" 
+                                    placeholder="+1 (555) 123-4567"
+                                    required
+                                >
+                            </div>
+                        </fieldset>
+
+                        <!-- Farm Details Section -->
+                        <fieldset class="form-section">
+                            <legend class="section-title">Farm Details</legend>
+                            
+                            <div class="form-group">
+                                <label for="farmLocation" class="form-label">Farm Location (City/Region)</label>
+                                <input 
+                                    type="text" 
+                                    id="farmLocation" 
+                                    class="form-input" 
+                                    placeholder="Central Valley, California"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="primaryCrops" class="form-label">Primary Crop(s)</label>
+                                    <input 
+                                        type="text" 
+                                        id="primaryCrops" 
+                                        class="form-input" 
+                                        placeholder="Wheat, Corn"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="farmSize" class="form-label">Farm Size (Acres)</label>
+                                    <input 
+                                        type="number" 
+                                        id="farmSize" 
+                                        class="form-input" 
+                                        placeholder="500"
+                                        required
+                                    >
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- Account Creation Section -->
+                        <fieldset class="form-section">
+                            <legend class="section-title">Account Creation</legend>
+                            
+                            <div class="form-group">
+                                <label for="username" class="form-label">Username</label>
+                                <input 
+                                    type="text" 
+                                    id="username" 
+                                    class="form-input" 
+                                    placeholder="johndoe_farm"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="password" class="form-label">Password</label>
+                                <div class="password-wrapper">
+                                    <input 
+                                        type="password" 
+                                        id="password" 
+                                        class="form-input" 
+                                        placeholder="Create a strong password"
+                                        required
+                                    >
+                                    <button type="button" class="toggle-password" id="toggleSignupPassword">
+                                        👁️
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                <div class="password-wrapper">
+                                    <input 
+                                        type="password" 
+                                        id="confirmPassword" 
+                                        class="form-input" 
+                                        placeholder="Confirm your password"
+                                        required
+                                    >
+                                    <button type="button" class="toggle-password" id="toggleConfirmPassword">
+                                        👁️
+                                    </button>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <button type="submit" class="btn btn-primary btn-large">Create Account</button>
+                    </form>
+
+                    <div class="form-footer">
+                        <p>Already have an account? 
+                            <button type="button" class="link-button" id="goToLogin">Login here</button>
+                        </p>
+                    </div>
+
+                    <div class="terms-text">
+                        By creating an account, you agree to our 
+                        <a href="#" class="link">Terms of Service</a> and 
+                        <a href="#" class="link">Privacy Policy</a>.
+                    </div>
+
+                    <div id="signupError" class="error-message"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="farmerauthnticationsys.js"></script>
+</body>
+</html>

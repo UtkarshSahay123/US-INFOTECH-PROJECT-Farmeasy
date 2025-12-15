@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - AgriAI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🌾</div>
+                <span class="logo-text">AgriAI</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item" data-page="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+                <a href="my-crops.html" class="nav-item" data-page="crops">
+                    <span class="nav-icon">🌱</span>
+                    <span class="nav-label">My Crops</span>
+                </a>
+                <a href="market-trends.html" class="nav-item" data-page="trends">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-label">Market Trends</span>
+                </a>
+                <a href="forecasts.html" class="nav-item" data-page="forecasts">
+                    <span class="nav-icon">🔮</span>
+                    <span class="nav-label">Forecasts</span>
+                </a>
+                <a href="settings.html" class="nav-item active" data-page="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-label">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 id="page-title">Settings</h1>
+                    <p id="page-subtitle">Manage your farm and account settings</p>
+                </div>
+                <div class="header-right">
+                    <div class="notification-bell">
+                        <span class="bell-icon">🔔</span>
+                        <span class="notification-badge">2</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://via.placeholder.com/40" alt="User" class="profile-pic">
+                        <div class="user-info">
+                            <p class="user-name">John Farmer</p>
+                            <p class="user-farm">Sunrise Farms</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Farm Details -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2>Farm Details</h2>
+                    </div>
+                    <form id="farm-form" onsubmit="saveFarmDetails(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="farm-name">Farm Name</label>
+                                <input type="text" id="farm-name" required>
+                            </div>
+                                                        <div class="form-group">
+                                                                <label for="farm-location">Location</label>
+                                                                <div class="input-with-icon">
+                                                                    <button type="button" class="icon-btn" title="Use current location" onclick="autofillLocation()">📍</button>
+                                                                    <input type="text" id="farm-location" placeholder="City, Region or address" required>
+                                                                </div>
+                                                                <small class="hint">Tap the pin to auto-detect your location. You can edit it before saving.</small>
+                                                        </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="farm-acreage">Total Acreage</label>
+                                <input type="number" id="farm-acreage" step="0.1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="farm-contact">Primary Contact</label>
+                                <input type="text" id="farm-contact" required>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Account Settings -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2>Account Settings</h2>
+                    </div>
+                    <form id="account-form" onsubmit="saveAccountSettings(event)">
+                        <div class="form-group">
+                            <label for="user-email">Email Address</label>
+                            <input type="email" id="user-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-phone">Phone Number</label>
+                            <input type="tel" id="user-phone" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Update Account</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Notification Preferences -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2>Notification Preferences</h2>
+                    </div>
+                    <form id="notification-form" onsubmit="saveNotificationPreferences(event)">
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="notify-price-changes" checked>
+                                <span>Notify me of price changes</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="notify-weather" checked>
+                                <span>Notify me of weather alerts</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="notify-market-opportunities" checked>
+                                <span>Notify me of market opportunities</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="notify-crop-alerts" checked>
+                                <span>Notify me of crop alerts</span>
+                            </label>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save Preferences</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Danger Zone -->
+                <section class="section danger-zone">
+                    <div class="section-header">
+                        <h2>Danger Zone</h2>
+                    </div>
+                    <div class="danger-actions">
+                        <button class="btn btn-danger" onclick="changePassword()">Change Password</button>
+                        <button class="btn btn-danger" onclick="deleteAccount()">Delete Account</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="utils.js"></script>
+    <script src="settings.js"></script>
+</body>
+</html>

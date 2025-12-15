@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AgriAI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🌾</div>
+                <span class="logo-text">AgriAI</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item active" data-page="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+                <a href="my-crops.html" class="nav-item" data-page="crops">
+                    <span class="nav-icon">🌱</span>
+                    <span class="nav-label">My Crops</span>
+                </a>
+                <a href="market-trends.html" class="nav-item" data-page="trends">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-label">Market Trends</span>
+                </a>
+                <a href="forecasts.html" class="nav-item" data-page="forecasts">
+                    <span class="nav-icon">🔮</span>
+                    <span class="nav-label">Forecasts</span>
+                </a>
+                <a href="settings.html" class="nav-item" data-page="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-label">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 id="page-title">Dashboard</h1>
+                    <p id="page-subtitle"></p>
+                </div>
+                <div class="header-right">
+                    <div class="notification-bell">
+                        <span class="bell-icon">🔔</span>
+                        <span class="notification-badge">2</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://via.placeholder.com/40" alt="User" class="profile-pic">
+                        <div class="user-info">
+                            <p class="user-name">John Farmer</p>
+                            <p class="user-farm">Sunrise Farms</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+                        <div class="content-area">
+                                <section class="center-cta">
+                                        <button class="btn btn-primary btn-large queue-btn" onclick="openQueueModal()">
+                                                <span class="plus">+</span>
+                                                Queue Products to sell
+                                        </button>
+                                </section>
+
+                                <!-- Queue Goods Modal -->
+                                <div id="queue-modal" class="modal">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h2>Register Goods to Sell</h2>
+                                            <button class="close-btn" onclick="closeQueueModal()">&times;</button>
+                                        </div>
+                                        <form id="queue-form">
+                                            <div class="form-group">
+                                                <label for="q-crop-name">Crop Name</label>
+                                                <input type="text" id="q-crop-name" required>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="form-group">
+                                                    <label for="q-amount">Amount</label>
+                                                    <input type="number" id="q-amount" step="0.01" required>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="q-amount-unit">Unit</label>
+                                                    <select id="q-amount-unit">
+                                                        <option value="kg">kg</option>
+                                                        <option value="ton">ton</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="form-row">
+                                                <div class="form-group">
+                                                    <label for="q-price">Expected Price</label>
+                                                    <input type="number" id="q-price" step="0.01" required>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="q-price-unit">Price Unit</label>
+                                                    <select id="q-price-unit">
+                                                        <option value="rupees/kg">rupees/kg</option>
+                                                        <option value="rupees/ton">rupees/ton</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="form-actions">
+                                                <button type="button" class="btn btn-secondary" onclick="closeQueueModal()">Cancel</button>
+                                                <button type="submit" class="btn btn-primary">Register Goods</button>
+                                            </div>
+                                            <div id="queue-error" class="error-message"></div>
+                                        </form>
+                                    </div>
+                                </div>
+                        </div>
+        </main>
+    </div>
+
+    <!-- Recommendations Modal -->
+    <div id="recommendations-modal" class="modal">
+        <div class="modal-content recommendations-modal">
+            <div class="modal-header">
+                <div>
+                    <h2 data-modal-title>Recommended Buyers</h2>
+                    <p class="modal-subtitle" data-modal-subtitle></p>
+                </div>
+                <button class="close-btn" onclick="closeRecommendationsModal()">&times;</button>
+            </div>
+            <div id="recommendations-body" class="recommendations-body"></div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-action="close-modal">Close</button>
+                <button class="btn btn-primary" data-action="primary-modal">Go to My Crops</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="utils.js"></script>
+    <script src="queue.js"></script>
+    <script src="recommendations.js"></script>
+</body>
+</html>
